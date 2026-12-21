@@ -1,0 +1,428 @@
+{
+  "info": {
+    "name": "Пикник-планер — практическая работа № 4",
+    "description": "GET и POST, корректные и ошибочные данные. Задайте baseUrl публичного API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 GET — каталог",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "products"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Получен каталог продуктов', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data).to.be.an('array').that.is.not.empty;",
+              "  data.forEach(item => {",
+              "    pm.expect(item).to.have.all.keys('id', 'name', 'unit', 'perPerson');",
+              "  });",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 POST — расчёт продуктов",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": [\n    {\n      \"name\": \"Вода\",\n      \"unit\": \"бутылка\",\n      \"perPerson\": 1\n    },\n    {\n      \"name\": \"Бутерброды\",\n      \"unit\": \"шт.\",\n      \"perPerson\": 2\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Количество рассчитано верно', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.participants).to.equal(4);",
+              "  pm.expect(data.items).to.have.lengthOf(2);",
+              "  pm.expect(data.items[0].quantity).to.equal(4);",
+              "  pm.expect(data.items[1].quantity).to.equal(8);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 POST — дробная норма",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": [\n    {\n      \"name\": \"Вода\",\n      \"unit\": \"бутылка\",\n      \"perPerson\": 1.5\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Дробная норма: 4 × 1,5 = 6', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.items[0].quantity).to.equal(6);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 POST — ноль участников",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 0,\n  \"items\": [\n    {\n      \"name\": \"Вода\",\n      \"unit\": \"бутылка\",\n      \"perPerson\": 1\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Ответ содержит ошибки проверки', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.errors).to.be.an('object');",
+              "  pm.expect(Object.keys(data.errors).length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 POST — пустой список",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Ответ содержит ошибки проверки', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.errors).to.be.an('object');",
+              "  pm.expect(Object.keys(data.errors).length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 POST — пустая позиция",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": [\n    null\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Ответ содержит ошибки проверки', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.errors).to.be.an('object');",
+              "  pm.expect(Object.keys(data.errors).length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 POST — отрицательная норма",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": [\n    {\n      \"name\": \"Вода\",\n      \"unit\": \"бутылка\",\n      \"perPerson\": -1\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Ответ содержит ошибки проверки', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.errors).to.be.an('object');",
+              "  pm.expect(Object.keys(data.errors).length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 POST — отсутствующая норма",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": [\n    {\n      \"name\": \"Вода\",\n      \"unit\": \"л\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Ответ содержит ошибки проверки', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.errors).to.be.an('object');",
+              "  pm.expect(Object.keys(data.errors).length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 POST — пустое название",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/calculations",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "calculations"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"participants\": 4,\n  \"items\": [\n    {\n      \"name\": \"   \",\n      \"unit\": \"бутылка\",\n      \"perPerson\": 1\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 400', () => pm.response.to.have.status(400));",
+              "pm.test('Ответ содержит ошибки проверки', () => {",
+              "  const data = pm.response.json();",
+              "  pm.expect(data.errors).to.be.an('object');",
+              "  pm.expect(Object.keys(data.errors).length).to.be.above(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
