@@ -60,7 +60,9 @@ Swagger также доступен в опубликованной версии
 [
   { "id": "water", "name": "Вода", "unit": "бутылка", "perPerson": 1 },
   { "id": "sandwich", "name": "Бутерброды", "unit": "шт.", "perPerson": 2 },
-  { "id": "apple", "name": "Яблоки", "unit": "шт.", "perPerson": 1 }
+  { "id": "apple", "name": "Яблоки", "unit": "шт.", "perPerson": 1 },
+  { "id": "juice", "name": "Сок", "unit": "упаковка", "perPerson": 1 },
+  { "id": "cookies", "name": "Печенье", "unit": "шт.", "perPerson": 2 }
 ]
 ```
 

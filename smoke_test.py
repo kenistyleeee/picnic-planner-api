@@ -22,6 +22,14 @@ status, products = request('GET', '/api/products')
 assert status == 200 and len(products) >= 1 and products[0]['name'] == 'Вода'
 print('GET /api/products: OK')
 
+catalog = {product['id']: product for product in products}
+assert (catalog['juice']['name'], catalog['juice']['unit'], catalog['juice']['perPerson']) == ('Сок', 'упаковка', 1)
+assert (catalog['cookies']['name'], catalog['cookies']['unit'], catalog['cookies']['perPerson']) == ('Печенье', 'шт.', 2)
+items = [{key: catalog[id][key] for key in ('name', 'unit', 'perPerson')} for id in ('juice', 'cookies')]
+status, calculation = request('POST', '/api/calculations', {'participants': 4, 'items': items})
+assert status == 200 and [item['quantity'] for item in calculation['items']] == [4, 8]
+print('Сок и печенье: каталог и расчёт на 4 участников OK')
+
 item = {'name': 'Вода', 'unit': 'бутылка', 'perPerson': 1.5}
 status, result = request('POST', '/api/calculations', {'participants': 4, 'items': [item]})
 assert status == 200 and result['participants'] == 4 and result['items'][0]['quantity'] == 6
