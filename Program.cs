@@ -21,6 +21,8 @@ builder.Services.AddCors(options => options.AddPolicy("PublicFrontend", policy =
     policy.AllowAnyOrigin().AllowAnyHeader().WithMethods("GET", "POST")));
 
 var app = builder.Build();
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseCors("PublicFrontend");
 app.UseSwagger();
 app.UseSwaggerUI(options => options.SwaggerEndpoint("v1/swagger.json", "Пикник-планер API v1"));
