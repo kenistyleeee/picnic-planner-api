@@ -1,1 +1,29 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f5ef;color:#26382d;font:16px/1.5 system-ui,sans-serif}.wrap{max-width:1000px;margin:auto;padding:0 24px}header{background:#234c38;color:#fff;padding:48px 0 54px}h1{font-size:clamp(2rem,5vw,3rem);margin:.3rem 0}header p{color:#d8e6d9;margin:0}.eyebrow{font-size:.75rem;letter-spacing:.16em;color:#bbd7a8}main{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:-22px!important}.card{background:white;border-radius:16px;padding:24px;box-shadow:0 8px 26px #203b2514}.section-title{display:flex;gap:13px;align-items:flex-start;margin-bottom:18px}.section-title>span{background:#e5efdd;color:#47703c;border-radius:50%;padding:7px 10px;font-weight:700;font-size:.8rem}h2{font-size:1.3rem;margin:0}.section-title p{margin:3px 0;color:#6b786c;font-size:.9rem}#map{height:320px;border-radius:10px;background:#e6ebe3}button{border:0;background:#347348;color:white;padding:11px 17px;border-radius:8px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row span,small{font-size:.8rem;color:#6b786c}small{display:block;margin-top:18px}a{color:#347348}label{display:block;font-weight:600;margin-bottom:6px}input[type=number]{width:100%;padding:10px;border:1px solid #cbd6ca;border-radius:8px;font:inherit}.product{display:flex;gap:10px;align-items:center;border-bottom:1px solid #edf0ea;padding:12px 0}.product input{width:18px;height:18px}.product small{margin:0 0 0 auto}#products{margin:12px 0 20px}.forecast{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:15px}.day{background:#f1f6ed;padding:10px;border-radius:8px;font-size:.85rem}.day strong{display:block}.error{color:#a6362e}.result-list{padding-left:22px}footer{padding-top:28px!important;padding-bottom:30px!important;color:#6b786c;font-size:.85rem}@media(max-width:700px){main{grid-template-columns:1fr}#map{height:280px}header{padding-top:34px}}
+/* A wide desktop layout with flexible columns that stack on smaller screens. */
+.wrap{max-width:1440px;padding-left:clamp(16px,3vw,40px);padding-right:clamp(16px,3vw,40px)}
+main{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:clamp(18px,2vw,28px)}
+.card{min-width:0;padding:clamp(20px,2.4vw,32px)}
+#map{height:clamp(320px,32vw,440px)}
+.forecast{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+.forecast-hint{margin:0 0 2px;color:#6b786c;font-size:.88rem}
+.day{padding:0;background:#f4f8f1;border:1px solid #e1ebdd;border-radius:12px;font-size:1rem;overflow:hidden}
+.day summary{display:flex;align-items:center;gap:14px;padding:15px 17px;cursor:pointer;list-style:none}
+.day summary::-webkit-details-marker{display:none}
+.day summary:hover{background:#eaf3e5}
+.day summary:focus-visible{outline:3px solid #5b9669;outline-offset:-3px}
+.day-date{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.day-date strong{font-size:.98rem}
+.day-date strong::first-letter{text-transform:uppercase}
+.day-date span{font-size:.78rem;color:#708071}
+.day-temp{font-weight:700;white-space:nowrap;color:#315d3c}
+.day-chevron{font-size:1.5rem;line-height:1;color:#52785a;transition:transform .2s}
+.day[open] .day-chevron{transform:rotate(180deg)}
+.hour-list{padding:0 17px}
+.hour-row{display:grid;grid-template-columns:58px repeat(3,minmax(0,1fr));gap:10px;align-items:center;padding:11px 0;border-top:1px solid #dfe9dc}
+.hour-time{font-size:.9rem;color:#315d3c}
+.hour-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hour-stat span{font-size:.72rem;color:#748175}
+.hour-stat strong{font-size:.85rem;font-weight:600;overflow-wrap:anywhere}
+.hour-note{margin:10px 17px 16px;color:#708071;font-size:.75rem}
+@media(max-width:850px){main{grid-template-columns:minmax(0,1fr)}#map{height:clamp(280px,52vw,420px)}}
+@media(max-width:430px){.day summary{gap:8px;padding:13px 12px}.day-temp{font-size:.83rem}.day-date strong{font-size:.9rem}.hour-list{padding:0 12px}.hour-row{grid-template-columns:48px repeat(3,minmax(0,1fr));gap:5px}.hour-stat strong{font-size:.75rem}.hour-stat span{font-size:.67rem}}
